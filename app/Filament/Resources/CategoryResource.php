@@ -52,7 +52,8 @@ class CategoryResource extends Resource
                     ->sortable(),
                 TextColumn::make('slug'),
                 ToggleColumn::make('is_active')
-                    ->label('Status'),
+                    ->label('Status')
+                    ->disabled(!auth()->user()->hasPermission('category_edit')),
             ])
             ->filters([
                 //
@@ -63,7 +64,8 @@ class CategoryResource extends Resource
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+                    Tables\Actions\DeleteBulkAction::make()
+                        ->hidden(!auth()->user()->hasPermission('category_delete')),
                 ]),
             ]);
     }

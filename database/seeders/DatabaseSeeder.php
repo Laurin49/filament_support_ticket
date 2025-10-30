@@ -15,20 +15,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::create([
-            'name' => 'admin',
-            'email' => 'admin@hsv.de',
-            'email_verified_at' => now(),
-            'password' => bcrypt('hsv1887tv'),
-            'remember_token' => Str::random(10),
-        ]);
-
-        User::create([
-            'name' => 'elfadli',
-            'email' => 'elfadli@hsv.de',
-            'email_verified_at' => now(),
-            'password' => bcrypt('hsv1887tv'),
-            'remember_token' => Str::random(10),
+        $this->call([
+            UsersTableSeeder::class,
+            RolesTableSeeder::class,
+            PermissionsTableSeeder::class,
+            PermissionRoleTableSeeder::class,
+            RoleUserTableSeeder::class,
         ]);
     }
 }
